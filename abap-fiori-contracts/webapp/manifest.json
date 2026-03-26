@@ -1,0 +1,77 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "com.altf1.contracts",
+    "type": "application",
+    "title": "Contract Reader",
+    "description": "Read SAP Contracts via Fiori Elements",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zsrvb_contract_o4/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true
+        }
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "com.altf1.contracts.i18n.i18n" }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ContractList",
+          "target": "ContractList"
+        },
+        {
+          "pattern": "Contract({key}):?query:",
+          "name": "ContractDetail",
+          "target": "ContractDetail"
+        }
+      ],
+      "targets": {
+        "ContractList": {
+          "type": "Component",
+          "id": "ContractList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "Contract",
+              "variantManagement": "Page",
+              "navigation": {
+                "Contract": {
+                  "detail": { "route": "ContractDetail" }
+                }
+              }
+            }
+          }
+        },
+        "ContractDetail": {
+          "type": "Component",
+          "id": "ContractDetail",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Contract"
+            }
+          }
+        }
+      }
+    }
+  }
+}

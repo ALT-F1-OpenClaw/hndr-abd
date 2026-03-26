@@ -1,0 +1,50 @@
+managed;
+strict ( 2 );
+
+define behavior for ZC_Contract alias Contract
+persistent table ekko
+lock master
+authorization master ( instance )
+{
+  // Read-only — no create, update, delete
+  
+  field ( readonly ) PurchaseContract;
+  field ( readonly ) DocumentType;
+  field ( readonly ) DocumentCategory;
+  field ( readonly ) Vendor;
+  field ( readonly ) PurchasingOrganization;
+  field ( readonly ) PurchasingGroup;
+  field ( readonly ) TargetValue;
+  field ( readonly ) Currency;
+  field ( readonly ) ValidityStart;
+  field ( readonly ) ValidityEnd;
+  field ( readonly ) ReleaseIndicator;
+  field ( readonly ) ReleaseStatus;
+  field ( readonly ) DeletionIndicator;
+  field ( readonly ) CreatedBy;
+  field ( readonly ) LastChanged;
+
+  association _Item { }
+}
+
+define behavior for ZC_ContractItem alias ContractItem
+persistent table ekpo
+lock dependent by _Contract
+authorization dependent by _Contract
+{
+  field ( readonly ) PurchaseContract;
+  field ( readonly ) ContractItem;
+  field ( readonly ) Material;
+  field ( readonly ) ShortText;
+  field ( readonly ) OrderQuantity;
+  field ( readonly ) OrderUnit;
+  field ( readonly ) NetPrice;
+  field ( readonly ) NetValue;
+  field ( readonly ) Currency;
+  field ( readonly ) MaterialGroup;
+  field ( readonly ) Plant;
+  field ( readonly ) StorageLocation;
+  field ( readonly ) DeletionIndicator;
+
+  association _Contract { }
+}

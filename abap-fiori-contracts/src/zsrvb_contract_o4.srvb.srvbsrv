@@ -1,0 +1,9 @@
+@EndUserText.label: 'Contract Service Binding - OData v4'
+define service binding ZSRVB_CONTRACT_O4
+  provider ZSRVD_CONTRACT
+  protocol OData v4
+  version '0001'
+{
+  Contract;
+  ContractItem;
+}

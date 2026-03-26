@@ -1,0 +1,5 @@
+@EndUserText.label: 'Contract Service Definition'
+define service ZSRVD_CONTRACT {
+  expose ZC_Contract     as Contract;
+  expose ZC_ContractItem as ContractItem;
+}
